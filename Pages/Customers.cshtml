@@ -1,0 +1,48 @@
+﻿@page
+@model RazorpageDemo.Pages.CustomersModel
+
+<h2>Customer List</h2>
+
+@if (Model.SelectedCustomer != null)
+{
+    <h3>Customer Details</h3>
+    <dl class="row">
+        <dt class="col-sm-2">Id</dt>
+        <dd class="col-sm-10">@Model.SelectedCustomer.Id</dd>
+
+        <dt class="col-sm-2">Name</dt>
+        <dd class="col-sm-10">@Model.SelectedCustomer.Name</dd>
+
+        <dt class="col-sm-2">Email</dt>
+        <dd class="col-sm-10">@Model.SelectedCustomer.Email</dd>
+    </dl>
+    <!-- Back to List link -->
+    <a asp-page="/Customers">Back to List</a>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var customer in Model.Customers)
+            {
+                <tr>
+                    <td>@customer.Id</td>
+                    <td>@customer.Name</td>
+                    <td>@customer.Email</td>
+                    <td>
+                        <!-- Pass Id as query string -->
+                        <a asp-page="/Customers" asp-route-id="@customer.Id">View</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
